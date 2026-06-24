@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Главный экран приложения с отображением времени, даты и задач -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CBCEFF">
+
+    <!-- Фоновое изображение -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background_home"
+        android:scaleType="centerCrop"
+        android:contentDescription="Background"/>
+
+    <!-- Основной контейнер с содержимым экрана -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="60dp"
+        android:paddingBottom="24dp"
+        android:gravity="center_horizontal"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Верхний ряд: карточки с временем и датой -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="32dp"
+            android:gravity="center">
+
+            <!-- Карточка с текущим временем -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="140dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="16dp"
+                app:cardBackgroundColor="#F5EDFF"
+                app:cardCornerRadius="32dp"
+                app:strokeWidth="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="8dp">
+
+                    <!-- Пунктирная рамка -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/dashed_border"/>
+
+                    <!-- Отображение времени -->
+                    <TextView
+                        android:id="@+id/timeText"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="16:45"
+                        android:textSize="52sp"
+                        android:fontFamily="@font/comfortaa_regular"
+                        android:textColor="#CD79BF"
+                        android:gravity="center"
+                        android:layout_marginTop="-16dp"/>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Карточка с текущей датой -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="140dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="#F5EDFF"
+                app:cardCornerRadius="32dp"
+                app:strokeWidth="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="8dp">
+
+                    <!-- Пунктирная рамка -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/dashed_border"/>
+
+                    <!-- Контейнер с числом и месяцем -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:layout_marginTop="-8dp">
+
+                        <!-- День месяца -->
+                        <TextView
+                            android:id="@+id/dateNumber"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="29"
+                            android:textSize="52sp"
+                            android:fontFamily="@font/comfortaa_regular"
+                            android:textColor="#CD79BF"/>
+
+                        <!-- Месяц и год -->
+                        <TextView
+                            android:id="@+id/dateMonth"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="September, 2022"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/comfortaa_regular"
+                            android:textColor="#CD79BF"/>
+                    </LinearLayout>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Карточка со списком сегодняшних задач -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="#F5EDFF"
+            app:cardCornerRadius="32dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <!-- Заголовок с количеством задач -->
+                <TextView
+                    android:id="@+id/todayTasksCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Today's Tasks: 10"
+                    android:textSize="24sp"
+                    android:fontFamily="@font/comfortaa_regular"
+                    android:textColor="#CD79BF"
+                    android:gravity="center"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@android:color/transparent"/>
+
+                <!-- Область с пунктирной рамкой для списка задач -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:padding="8dp">
+
+                    <!-- Пунктирная рамка -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/dashed_border"/>
+
+                    <!-- Прокручиваемый контейнер для задач -->
+                    <androidx.core.widget.NestedScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scrollbars="vertical"
+                        android:fadeScrollbars="false"
+                        android:padding="8dp"
+                        android:fillViewport="false">
+
+                        <!-- Контейнер, в который динамически добавляются задачи -->
+                        <LinearLayout
+                            android:id="@+id/tasksContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp"
+                            android:divider="@android:color/transparent"
+                            android:showDividers="middle"
+                            android:dividerHeight="8dp"/>
+                    </androidx.core.widget.NestedScrollView>
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Нижняя карточка с приветственным текстом и изображением -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.2"
+            android:layout_marginBottom="20dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="#F5EDFF"
+                app:cardCornerRadius="32dp"
+                app:strokeWidth="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="8dp">
+
+                    <!-- Пунктирная рамка -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/dashed_border"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:padding="16dp"
+                        android:paddingStart="32dp">
+
+                        <!-- Контейнер с текстом и иконкой сердечек -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="10dp">
+
+                            <!-- Приветственный текст -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="I'm always\nwith you 🌸"
+                                android:textSize="30sp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/comfortaa_bold"
+                                android:textColor="#CD79BF"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginBottom="-30dp"/>
+
+                            <!-- Иконка с сердечками -->
+                            <ImageView
+                                android:layout_width="140dp"
+                                android:layout_height="140dp"
+                                android:src="@drawable/hearts"
+                                android:scaleType="fitCenter"
+                                android:contentDescription="Hearts"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Декоративное изображение персонажа (waifu) в правом нижнем углу -->
+    <ImageView
+        android:layout_width="264dp"
+        android:layout_height="396dp"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="-20dp"
+        android:layout_marginBottom="-80dp"
+        android:src="@drawable/waifu_image"
+        android:scaleType="fitEnd"
+        android:elevation="100dp"
+        android:translationZ="100dp"
+        android:contentDescription="Waifu"/>
+
+</FrameLayout>

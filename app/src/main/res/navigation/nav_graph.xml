@@ -1,0 +1,21 @@
+<!-- Граф навигации приложения -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- Фрагмент главного экрана (стартовый экран) -->
+    <fragment android:id="@+id/homeFragment"
+        android:name="com.example.dialogpractice.HomeFragment"
+        android:label="Home" />
+
+    <!-- Фрагмент со списком задач -->
+    <fragment android:id="@+id/tasksFragment"
+        android:name="com.example.dialogpractice.TasksFragment"
+        android:label="Tasks" />
+
+    <!-- Фрагмент со списком заметок -->
+    <fragment android:id="@+id/notesFragment"
+        android:name="com.example.dialogpractice.NotesFragment"
+        android:label="Notes" />
+</navigation>

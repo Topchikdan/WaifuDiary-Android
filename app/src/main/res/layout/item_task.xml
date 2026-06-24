@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Элемент списка задач -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/transparent">
+
+    <!-- Основной контейнер элемента задачи -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <!-- Блок с датой (день и месяц/год) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginEnd="16dp">
+
+            <!-- День -->
+            <TextView
+                android:id="@+id/taskDateDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="29"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/comfortaa_bold"
+                android:textColor="#CD79BF"/>
+
+            <!-- Месяц/год -->
+            <TextView
+                android:id="@+id/taskDateMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="09/22"
+                android:textSize="13sp"
+                android:fontFamily="@font/comfortaa_regular"
+                android:textColor="#CD79BF"/>
+        </LinearLayout>
+
+        <!-- Название задачи -->
+        <TextView
+            android:id="@+id/taskTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="To Do Som..."
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/comfortaa_bold"
+            android:textColor="#CD79BF"
+            android:layout_gravity="center_vertical"/>
+
+        <!-- Кнопка удаления (видна только в режиме редактирования) -->
+        <ImageButton
+            android:id="@+id/deleteButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_delete"
+            android:scaleType="fitCenter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:visibility="gone"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Delete"/>
+
+        <!-- Кнопка редактирования (видна только в режиме редактирования) -->
+        <ImageButton
+            android:id="@+id/editTaskButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_edit"
+            android:scaleType="fitCenter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:visibility="gone"
+            android:contentDescription="Edit"/>
+
+        <!-- Чекбокс для отметки выполнения задачи -->
+        <TextView
+            android:id="@+id/taskCheckbox"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_vertical"
+            android:background="#00000000"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+    <!-- Разделитель между задачами -->
+    <View
+        android:id="@+id/taskDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#CBCEFF"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"/>
+
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Основная тема приложения без ActionBar -->
+    <style name="Theme.DialogPractice" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Основной цвет приложения -->
+        <item name="colorPrimary">#D896E8</item>
+        <!-- Темный вариант основного цвета -->
+        <item name="colorPrimaryDark">#C58AD8</item>
+        <!-- Акцентный цвет для UI элементов -->
+        <item name="colorAccent">#E896D8</item>
+    </style>
+
+</resources>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Экран со списком заметок -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CBCEFF">
+
+    <!-- Фоновое изображение -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background_home"
+        android:scaleType="centerCrop"
+        android:contentDescription="Background"/>
+
+    <!-- Основной контейнер с карточкой заметок -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="64dp"
+        android:paddingBottom="24dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Карточка со списком заметок -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="-6dp"
+            android:layout_marginEnd="-6dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="35dp"
+            app:cardBackgroundColor="#F5EDFF"
+            app:cardCornerRadius="32dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <!-- Заголовок "Notes" -->
+                <TextView
+                    android:id="@+id/notesTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Notes"
+                    android:textSize="32sp"
+                    android:fontFamily="@font/comfortaa_regular"
+                    android:textColor="#CD79BF"
+                    android:gravity="center"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Область с пунктирной рамкой для списка заметок -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:padding="8dp">
+
+                    <!-- Пунктирная рамка -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/dashed_border"/>
+
+                    <!-- Прокручиваемый контейнер -->
+                    <androidx.core.widget.NestedScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scrollbars="none"
+                        android:padding="8dp"
+                        android:fillViewport="false">
+
+                        <!-- RecyclerView со списком заметок -->
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/notesRecyclerView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
+                            android:clipToPadding="false"/>
+                    </androidx.core.widget.NestedScrollView>
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- Плавающая кнопка добавления новой заметки -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/addNoteFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="32dp"
+        android:src="@drawable/ic_add"
+        app:tint="@android:color/white"
+        app:backgroundTint="#E896D8"
+        app:fabSize="normal"
+        app:fabCustomSize="72dp"
+        app:maxImageSize="36dp"
+        app:elevation="6dp"/>
+
+    <!-- Декоративное изображение персонажа в левом нижнем углу -->
+    <ImageView
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="-120dp"
+        android:layout_marginStart="0dp"
+        android:src="@drawable/waifu_notes"
+        android:scaleType="fitStart"
+        android:elevation="10dp"
+        android:contentDescription="Waifu Notes"/>
+
+</FrameLayout>

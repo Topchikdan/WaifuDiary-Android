@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Диалоговое окно для добавления/редактирования задачи -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="28dp"
+    android:layout_marginEnd="28dp"
+    android:layout_marginTop="40dp"
+    android:layout_marginBottom="40dp">
+
+    <!-- Основной контейнер с карточкой и кнопкой -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Карточка с полями ввода задачи -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/dialogCard"
+            android:layout_width="match_parent"
+            android:layout_height="380dp"
+            app:cardBackgroundColor="#F5EDFF"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="0dp">
+
+            <!-- Контейнер с пунктирной рамкой -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp">
+
+                <!-- Пунктирная граница -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/dashed_border"/>
+
+                <!-- Контейнер с содержимым -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Поле ввода текста задачи (многострочное) -->
+                    <EditText
+                        android:id="@+id/taskInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:hint="Text..."
+                        android:textColorHint="#E8C4F0"
+                        android:textColor="#CD79BF"
+                        android:background="@android:color/transparent"
+                        android:padding="0dp"
+                        android:gravity="top"
+                        android:textSize="24sp"
+                        android:fontFamily="@font/comfortaa_regular"
+                        android:layout_marginBottom="16dp"/>
+
+                    <!-- Контейнер с меткой и полем выбора даты -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp">
+
+                        <!-- Метка "Date:" -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Date:  "
+                            android:textSize="24sp"
+                            android:fontFamily="@font/comfortaa_regular"
+                            android:textColor="#CD79BF"
+                            android:layout_marginEnd="4dp"/>
+
+                        <!-- Поле с датой (открывает DatePicker при клике) -->
+                        <EditText
+                            android:id="@+id/dateInput"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="02/10/2022"
+                            android:textColor="#CD79BF"
+                            android:textSize="24sp"
+                            android:fontFamily="@font/comfortaa_regular"
+                            android:background="@android:color/transparent"
+                            android:padding="0dp"
+                            android:focusable="false"
+                            android:clickable="true"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Кнопка сохранения задачи -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            android:textSize="22sp"
+            android:fontFamily="@font/comfortaa_regular"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false"
+            app:backgroundTint="#E896D8"
+            app:cornerRadius="20dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+    </LinearLayout>
+
+    <!-- Кнопка закрытия диалога (крестик в правом верхнем углу) -->
+    <FrameLayout
+        android:id="@+id/closeButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:contentDescription="Close">
+
+        <!-- Символ закрытия (X) -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="&#x2715;"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:gravity="center"/>
+    </FrameLayout>
+
+</FrameLayout>

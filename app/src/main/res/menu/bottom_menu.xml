@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Меню нижней навигационной панели -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Пункт меню: экран задач -->
+    <item
+        android:id="@+id/tasksFragment"
+        android:icon="@drawable/ic_tasks"
+        android:title=""/>
+
+    <!-- Пункт меню: главный экран -->
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_home"
+        android:title=""/>
+
+    <!-- Пункт меню: экран заметок -->
+    <item
+        android:id="@+id/notesFragment"
+        android:icon="@drawable/ic_notes"
+        android:title=""/>
+</menu>

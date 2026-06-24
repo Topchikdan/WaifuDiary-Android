@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Диалоговое окно для добавления/редактирования заметки -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="40dp"
+    app:cardBackgroundColor="#F5EDFF"
+    app:cardCornerRadius="32dp"
+    app:strokeWidth="0dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Основной контейнер с содержимым диалога -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <!-- Область с пунктирной рамкой для ввода данных -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="450dp"
+                android:padding="8dp"
+                android:layout_marginTop="8dp">
+
+                <!-- Пунктирная граница -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/dashed_border"/>
+
+                <!-- Контейнер с полями ввода и кнопками -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- Метка с датой последнего редактирования -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Last Edit: 02/10/2022"
+                        android:textSize="16sp"
+                        android:fontFamily="@font/comfortaa_regular"
+                        android:textColor="#CD79BF"
+                        android:layout_marginBottom="12dp"/>
+
+                    <!-- Поле ввода названия заметки -->
+                    <EditText
+                        android:id="@+id/noteNameInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Name..."
+                        android:textColorHint="#C8B5E0"
+                        android:textColor="#E896D8"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/comfortaa_bold"
+                        android:background="@android:color/transparent"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="text"
+                        android:padding="6dp"/>
+
+                    <!-- Прокручиваемый контейнер для текста заметки -->
+                    <ScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:scrollbars="vertical"
+                        android:fadeScrollbars="false">
+
+                        <!-- Поле ввода текста заметки (многострочное) -->
+                        <EditText
+                            android:id="@+id/noteTextInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Text..."
+                            android:textColorHint="#C8B5E0"
+                            android:textColor="#E896D8"
+                            android:textSize="20sp"
+                            android:fontFamily="@font/comfortaa_regular"
+                            android:background="@android:color/transparent"
+                            android:inputType="textMultiLine"
+                            android:gravity="top"
+                            android:minHeight="180dp"
+                            android:padding="6dp"/>
+                    </ScrollView>
+
+                    <!-- Контейнер с кнопками действий -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="start"
+                        android:layout_marginTop="16dp">
+
+                        <!-- Кнопка очистки полей -->
+                        <ImageButton
+                            android:id="@+id/deleteNoteButton"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:src="@drawable/ic_delete"
+                            android:scaleType="fitCenter"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:tint="#E896D8"
+                            android:layout_marginEnd="12dp"
+                            android:contentDescription="Delete"/>
+
+                        <!-- Кнопка сохранения заметки -->
+                        <ImageButton
+                            android:id="@+id/saveNoteButton"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:src="@drawable/ic_edit"
+                            android:scaleType="fitCenter"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:tint="#E896D8"
+                            android:contentDescription="Save"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- Кнопка закрытия диалога (круглая, в правом верхнем углу) -->
+        <FrameLayout
+            android:id="@+id/closeNoteButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="8dp">
+
+            <!-- Круглый фон кнопки закрытия -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                app:cardBackgroundColor="#EF92E0"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"/>
+
+            <!-- Иконка закрытия -->
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_close"
+                android:tint="#FFFFFF"
+                android:contentDescription="Close"/>
+        </FrameLayout>
+
+    </FrameLayout>
+
+</com.google.android.material.card.MaterialCardView>

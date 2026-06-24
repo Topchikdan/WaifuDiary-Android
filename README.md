@@ -32,5 +32,5 @@ cd WaifuDiary-Android
 ## 📋 Требования
 
 - Android Studio Hedgehog или новее
-- Android SDK 21+
+- Android SDK 24+
 - JDK 11+
